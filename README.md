@@ -1,71 +1,137 @@
-Andrea Taruggi
-
-Audio Engineer · Voice Design · Sound Design · AV Systems
-
-I am an audio and audiovisual specialist based in Madrid, working at the intersection of creative production, voice technology and reliable technical delivery. My background spans music production, audio post-production, studio and broadcast workflows, live sound, corporate AV and networked collaboration systems.
-
-Current focus
-
-Custom voice creation, refinement and quality evaluation
-
-Source-audio preparation for voice cloning and generation
-
-Dialogue editing, restoration and vocal processing
-
-Mixing, mastering and technical audio QC
-
-Sound design with synthesizers, DAWs and plugin effects
-
-Repeatable audio workflows, automation and documentation
-
-Featured project
-
 Audio Engineering Toolkit
 
-A practical, non-destructive toolkit and knowledge base for:
+A small, practical portfolio project for repeatable audio quality-control, conversion and voice-dataset preparation workflows.
 
-PCM WAV quality analysis
+The scripts are intentionally transparent and non-destructive: input files are never overwritten, FFmpeg commands are visible, and outputs are written to a separate directory. The accompanying sound-design notes document creative workflows with DAWs, synthesizers and plugin effects.
 
-Batch conversion with FFmpeg
+What this repository demonstrates
 
-Voice-dataset preparation
+Critical-listening concepts translated into measurable checks
 
-Sound-design and synthesis recipes
+Safe batch processing and repeatable delivery conventions
 
-DAW and plugin-FX workflows
+Voice-source preparation for cloning and generation workflows
 
-The project demonstrates how I combine critical listening with reproducible technical processes.
+Clear technical documentation for creative and non-technical users
 
-Audio production
+Sound-design methods that remain useful across different DAWs and plugins
 
-I produce, mix and master electronic music as L. Kane, with more than ten independently released albums and projects across electronic, hip-hop, drum & bass, house, techno, electro and breakbeat styles.
+Tools
 
-My production environment includes:
+Tool
 
-DAWs: Pro Tools, Ableton Live, Logic Pro, Reaper, FL Studio and Audacity
+Purpose
 
-Processing: iZotope RX/Ozone, FabFilter, Waves, D16, RX950 and DS-10 Drum Shaper
+audio_qc.py
 
-Sound design: subtractive, FM, wavetable and sample-based synthesis; resampling; modulation; saturation; distortion; spatial processing
+Inspect PCM WAV files for level, RMS, clipping, silence and DC offset
 
-Systems: QSC Q-SYS, Crestron, Dante, RF, DSP, digital consoles, studio and live-broadcast signal workflows
+batch_convert.py
 
-Background
+Convert folders of audio with FFmpeg without touching the originals
 
-More than 10 years of international professional audio and AV experience
+voice_dataset_prep.py
 
-MA Music Technology for Media in Fine Arts, Anglia Ruskin University
+Prepare clean, consistently formatted speech files and a manifest
 
-Sound Design Course, inaugural Rome cohort, IED Roma, 2007
+Requirements
 
-Native Italian and fluent English
+Python 3.10 or newer
 
-Based in Madrid and available for global remote collaboration
+FFmpeg for conversion and voice preparation
 
-Contact
+The WAV quality analyser uses only the Python standard library.
 
-Email: andrea.taruggi@gmail.com
+Check your installation:
 
-GitHub: andreataruggi-png
+python3 --version
+ffmpeg -version
+
+Quick start
+
+Clone the repository and enter it:
+
+git clone https://github.com/andreataruggi-png/audio-engineering-toolkit.git
+cd audio-engineering-toolkit
+
+Analyse one or more PCM WAV files:
+
+python3 audio_qc.py input.wav
+python3 audio_qc.py recordings/*.wav --json
+
+Batch-convert a folder to 48 kHz, 24-bit WAV:
+
+python3 batch_convert.py recordings converted --format wav --sample-rate 48000 --bit-depth 24
+
+Prepare voice recordings as mono 48 kHz, 24-bit WAV, trimming edge silence:
+
+python3 voice_dataset_prep.py raw_voice prepared_voice
+
+Preview every FFmpeg operation without creating files:
+
+python3 voice_dataset_prep.py raw_voice prepared_voice --dry-run
+
+Optional loudness normalization is explicit rather than automatic:
+
+python3 voice_dataset_prep.py raw_voice prepared_voice --normalize --target-lufs -23
+
+Quality-control metrics
+
+audio_qc.py reports:
+
+Format, channels, sample rate, bit depth and duration
+
+Sample peak and RMS in dBFS
+
+Potentially clipped sample count and percentage
+
+Samples below a configurable silence threshold
+
+DC offset as a normalized full-scale value
+
+These measurements support listening; they do not replace it. Perceived distortion, room tone, formant damage, phase issues and voice naturalness still require trained ears.
+
+Voice preparation philosophy
+
+Voice cloning and generation depend on consistent, natural source recordings. The default workflow therefore:
+
+preserves the original files;
+
+converts to mono, uncompressed PCM WAV;
+
+applies conservative edge-silence trimming;
+
+avoids automatic denoising or dynamics processing;
+
+creates a CSV manifest for traceability.
+
+Normalization is optional because excessive processing can reduce natural dynamics or introduce artifacts.
+
+Sound-design notes
+
+Synthesis recipes
+
+Plugin FX chains
+
+DAW workflows
+
+Patch documentation template
+
+These recipes are synth-agnostic. They can be implemented with Ableton Live instruments or comparable VST synthesizers and adapted to hardware instruments.
+
+Tests
+
+Run the standard-library test suite:
+
+python3 -m unittest discover -s tests -v
+
+Scope
+
+This is a compact reference implementation and portfolio project, not a replacement for audited broadcast metering, restoration software or secure production infrastructure. Validate settings against each client's delivery specification.
+
+Author
+
+Andrea Taruggi - Audio Engineer, Voice Design and Sound Design
+
 
 
